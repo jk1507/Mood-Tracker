@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Add Weight | MoodTracker</title>
+  <link rel="stylesheet" href="addweight.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <button class="back-btn" onclick="history.back()">← Back</button>
+  <h1>Add Weight</h1>
+</header>
+
+<main class="container">
+  <section class="card">
+
+    <div class="form-group">
+      <label for="weightInput">Weight (kg)</label>
+      <small class="hint">The best time to weigh yourself is after you wake up</small>
+      <input type="number" id="weightInput" placeholder="e.g. 72.5" step="0.1" />
+    </div>
+
+    <div class="form-group">
+      <label for="weightDate">Date</label>
+      <input type="date" id="weightDate" />
+    </div>
+
+    <div class="actions">
+      <button class="save-btn" id="saveWeightBtn">Save</button>
+    </div>
+
+  </section>
+</main>
+
+<script src="addweight.js"></script>
+</body>
+</html>

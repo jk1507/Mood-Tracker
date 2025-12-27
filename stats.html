@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Explore | Stats</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="stats.css" />
+</head>
+<body class="dark">
+
+<header class="topbar">
+  <button class="back-btn" onclick="history.back()">← Back</button>
+  <h1>Explore</h1>
+</header>
+
+<div class="container">
+
+  <!-- Mood bar -->
+  <div class="mood-bar">
+    <div class="low"></div>
+    <div class="mid"></div>
+    <div class="high"></div>
+  </div>
+
+  <!-- Filters -->
+  <div class="filters">
+    <div>
+      <label>Date range</label>
+      <select id="range">
+        <option value="7">Last 7 days</option>
+        <option value="30" selected>Last 30 days</option>
+        <option value="custom">Custom</option>
+      </select>
+    </div>
+
+    <div>
+      <label>From</label>
+      <input type="date" id="fromDate" class="hidden" />
+    </div>
+
+    <div>
+      <label>To</label>
+      <input type="date" id="toDate" class="hidden" />
+    </div>
+  </div>
+
+  <!-- Type buttons -->
+  <div class="type-buttons">
+    <button class="active" data-type="mood">❤️ Mood</button>
+    <button data-type="sleep">😴 Sleep</button>
+    <button data-type="weight">⚖️ Weight</button>
+    <button data-type="meditation">🧘 Meditation</button>
+  </div>
+
+  <p id="summaryText">No data</p>
+
+  <!-- 2×2 GRID -->
+  <div class="chart-grid">
+
+    <div class="chart-box">
+      <h3 id="mainChartTitle">Mood trend</h3>
+      <canvas id="moodChart"></canvas>
+    </div>
+
+    <div class="chart-box">
+      <h3 id="weekdayChartTitle">By weekday</h3>
+      <canvas id="weekdayChart"></canvas>
+    </div>
+
+    <div class="chart-box">
+      <h3 id="hourChartTitle">By hour</h3>
+      <canvas id="hourChart"></canvas>
+    </div>
+
+    <div class="chart-box">
+      <h3 id="frequencyChartTitle">Frequency</h3>
+      <canvas id="frequencyChart"></canvas>
+    </div>
+
+  </div>
+
+</div>
+
+<script src="stats.js"></script>
+</body>
+</html>

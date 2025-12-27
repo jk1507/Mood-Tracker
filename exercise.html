@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Exercises</title>
+  <link rel="stylesheet" href="exercise.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <button onclick="history.back()" class="back-btn">← Back</button>
+  <h1 id="title">💪 Add exercise</h1>
+</header>
+
+<div class="container">
+  <label id="labelText">Reps</label>
+  <input type="number" id="reps" placeholder="Enter count" />
+
+  <p class="hint">
+    You can log your sets individually or all together.
+  </p>
+
+  <button class="save-btn" onclick="saveExercise()">💾 Save</button>
+</div>
+
+<script src="exercise.js"></script>
+</body>
+</html>

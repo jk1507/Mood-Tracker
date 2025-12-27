@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Add Sleep | MoodTracker</title>
+  <link rel="stylesheet" href="addsleep.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <button class="back-btn" onclick="history.back()">← Back</button>
+  <h1>Add Sleep</h1>
+</header>
+
+<main class="container">
+  <section class="card">
+
+    <div class="form-group">
+      <label>Hours slept</label>
+      <select id="sleepHours"></select>
+    </div>
+
+    <div class="form-group">
+      <label>Minutes slept</label>
+      <select id="sleepMinutes"></select>
+    </div>
+
+    <div class="form-group">
+      <label>Date you woke up</label>
+      <input type="date" id="sleepDate" />
+    </div>
+
+    <div class="actions">
+      <button class="save-btn" id="saveSleepBtn">Save</button>
+    </div>
+
+  </section>
+</main>
+
+<script src="addsleep.js"></script>
+</body>
+</html>

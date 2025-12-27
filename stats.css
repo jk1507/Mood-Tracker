@@ -1,0 +1,106 @@
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body.dark {
+  margin: 0;
+  background: #0f172a;
+  color: #e5e7eb;
+}
+
+.topbar {
+  background: #020617;
+  padding: 14px 20px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  color: #e5e7eb;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px;
+}
+
+/* Mood bar */
+.mood-bar {
+  height: 8px;
+  display: flex;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+.low { background: #ef4444; flex: 3; }
+.mid { background: #facc15; flex: 2; }
+.high { background: #22c55e; flex: 5; }
+
+/* Filters */
+.filters {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.filters select,
+.filters input {
+  padding: 6px;
+  border-radius: 6px;
+  border: none;
+}
+
+/* Buttons */
+.type-buttons {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.type-buttons button {
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: transparent;
+  color: #e5e7eb;
+  border: 1px solid #334155;
+  cursor: pointer;
+}
+
+.type-buttons .active {
+  background: #2563eb;
+}
+
+/* Charts */
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.chart-box {
+  background: #020617;
+  padding: 14px;
+  border-radius: 14px;
+}
+
+.chart-box h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: #93c5fd;
+}
+
+canvas {
+  height: 180px !important;
+}
+
+.hidden {
+  display: none;
+}

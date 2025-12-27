@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mind Mirror | Home</title>
+  <link rel="stylesheet" href="home.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <h3>Signed in</h3>
+    <p class="email">**********@gmail.com</p>
+    <button class="signout">Sign out</button>
+
+    <ul class="menu">
+
+      <!-- MAIN -->
+      <li class="menu-item active" data-action="home">🏠 Home</li>
+      <li class="menu-item" data-action="add-mood">❤ Mood</li>
+      <li class="menu-item" data-action="add-sleep">😴 Sleep</li>
+      <li class="menu-item" data-action="add-weight">⚖ Weight</li>
+      <li class="menu-item" data-action="meditate">🧘 Meditation</li>
+      <li class="menu-item" data-action="add-run">🏃 Run</li>
+
+      <!-- FITNESS -->
+      <li class="section-title">Fitness</li>
+      <li class="menu-item has-submenu">
+        💪 Exercises <span class="arrow"></span>
+      </li>
+      <ul class="submenu">
+        <li class="menu-item" data-action="pushups">💪 Push-ups</li>
+        <li class="menu-item" data-action="situps">🏋 Sit-ups</li>
+        <li class="menu-item" data-action="legraises">🦵 Leg raises</li>
+      </ul>
+
+      <!-- INSIGHTS -->
+      <li class="section-title">Insights</li>
+      <li class="menu-item has-submenu">
+        📊 Analytics <span class="arrow"></span>
+      </li>
+      <ul class="submenu">
+        <li class="menu-item" data-action="analytics">📊 Stats</li>
+        <li class="menu-item" data-action="ai-analytics">🤖 AI Analytics</li>
+      </ul>
+
+      <li class="divider"></li>
+
+      <li class="menu-item" data-action="blog">📰 Blog</li>
+      <li class="menu-item" data-action="about">ℹ About</li>
+
+    </ul>
+  </aside>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="main">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <h1>Mind Mirror</h1>
+    </header>
+
+    <!-- QUICK ACTIONS -->
+    <section class="card">
+      <h2>Home</h2>
+
+      <div class="grid">
+        <button class="action-btn" data-action="add-mood">Add mood</button>
+        <button class="action-btn" data-action="add-sleep">Add sleep</button>
+        <button class="action-btn" data-action="add-weight">Add weight</button>
+        <button class="action-btn" data-action="meditate">Meditate</button>
+        <button class="action-btn" data-action="add-run">Add run</button>
+        <button class="action-btn" data-action="pushups">Add push-ups</button>
+        <button class="action-btn" data-action="situps">Add sit-ups</button>
+        <button class="action-btn" data-action="legraises">Add leg raises</button>
+
+        <!-- ⭐ NEW AI BUTTON -->
+        <button class="action-btn ai-btn" data-action="ai-analytics">
+          🤖 AI Analytics
+        </button>
+      </div>
+    </section>
+
+    <!-- ACTIVITY FEED -->
+    <section class="card">
+      <h2>Activity</h2>
+      <div id="timeline"></div>
+    </section>
+
+    <!-- MONTHLY SUMMARY -->
+    <section class="card">
+      <h2>This month's summary</h2>
+
+      <div class="summary-grid">
+        <div class="summary-card">
+          <h4>Average mood</h4>
+          <p class="value" id="avgMood">–</p>
+        </div>
+
+        <div class="summary-card green">
+          <h4>Best mood</h4>
+          <p class="value" id="bestMood">–</p>
+        </div>
+
+        <div class="summary-card blue">
+          <h4>Worst mood</h4>
+          <p class="value" id="worstMood">–</p>
+        </div>
+
+        <div class="summary-card">
+          <h4>Average sleep</h4>
+          <p class="value" id="avgSleep">–</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="home.js"></script>
+</body>
+</html>

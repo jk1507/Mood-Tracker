@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Add Mood | MoodTracker</title>
+  <link rel="stylesheet" href="addmood.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <button class="back-btn" onclick="history.back()">← Back</button>
+  <h1>MoodTracker</h1>
+</header>
+
+<main class="container">
+  <section class="card">
+
+    <h2 class="page-title">Add Mood</h2>
+
+    <!-- DATE -->
+    <div class="form-group">
+      <label for="moodDate">Select date</label>
+      <input type="date" id="moodDate" />
+    </div>
+
+    <!-- MOOD ICONS -->
+    <div class="form-group">
+      <label>How are you feeling today?</label>
+
+      <div class="mood-icons">
+        <button data-value="0">😢</button>
+        <button data-value="2.5">😐</button>
+        <button data-value="5">😊</button>
+        <button data-value="7.5">😁</button>
+        <button data-value="10">🤩</button>
+      </div>
+    </div>
+
+    <!-- SLIDER -->
+    <div class="form-group">
+      <label for="moodRange">Mood score (0–10)</label>
+      <input type="range" id="moodRange" min="0" max="10" value="5" />
+    </div>
+
+    <!-- NOTES -->
+    <div class="form-group">
+      <label for="notes">Notes (optional)</label>
+      <textarea id="notes" placeholder="Write something..."></textarea>
+    </div>
+
+    <!-- ACTION -->
+    <div class="actions">
+      <button class="save-btn" id="saveMoodBtn">Save mood</button>
+
+    </div>
+
+  </section>
+</main>
+
+<script src="addmood.js"></script>
+</body>
+</html>
