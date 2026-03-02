@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mind Mirror | Biometric Auth</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- STYLES -->
+    <link rel="stylesheet" href="style.css">
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    >
+</head>
+
+<body class="light-mode">
+
+<!-- BACKGROUND -->
+<div class="wallpaper-bg"></div>
+
+<!-- THEME TOGGLE -->
+<div class="theme-toggle" onclick="toggleTheme()">
+    <i id="theme-icon" class="fas fa-moon"></i>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<main class="glass-container">
+
+    <!-- HEADER -->
+    <header class="glass-header">
+        <h1>Mind Mirror</h1>
+        <p class="caption">Your mental and fitness reflection</p>
+    </header>
+
+    <!-- CAMERA SECTION -->
+    <section class="camera-section">
+        <div class="video-wrapper">
+            <video id="video" autoplay muted playsinline></video>
+            <div class="scan-line" id="scanLine"></div>
+
+            <div class="camera-overlay">
+                <span class="status-badge" id="faceStatus">
+                    Loading Face AI...
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- AUTH SECTION -->
+    <section class="auth-section">
+        <div class="form-slider" id="slider">
+
+            <!-- ================= SIGN UP ================= -->
+            <div class="form-card">
+
+                <h2>Create Account</h2>
+
+                <div class="input-group">
+                    <input id="su_fullname" type="text" placeholder="Full Name">
+                    <input id="su_username" type="text" placeholder="Username">
+                    <input id="su_email" type="email" placeholder="Email">
+                    <input id="su_password" type="password" placeholder="Password">
+                </div>
+
+                <!-- OTP -->
+                <div class="unified-otp">
+                    <input
+                        id="su_otp"
+                        type="text"
+                        placeholder="Enter OTP"
+                        disabled
+                    >
+                    <button class="btn-send" onclick="sendOTP()">
+                        Send
+                    </button>
+                </div>
+
+                <button class="btn secondary" onclick="verifyOTP()">
+                    Verify OTP
+                </button>
+
+                <button type=" button" class="btn secondary" onclick="captureSignupFace()">
+                    <i class="fas fa-camera"></i> Capture Face
+                </button>
+
+                <button class="btn primary" onclick="signup()">
+                    Register
+                </button>
+
+                <p class="switch-text">
+                    Joined before?
+                    <span onclick="slideToSignIn()">Sign In</span>
+                </p>
+            </div>
+
+            <!-- ================= SIGN IN ================= -->
+            <div class="form-card">
+
+                <h2>Welcome Back</h2>
+
+                <button class="btn primary" onclick="faceLogin()">
+                    <i class="fas fa-user-shield"></i> Face Login
+                </button>
+
+                <div class="divider"><span>OR</span></div>
+
+                <div class="input-group">
+                    <input id="si_username" type="text" placeholder="Username">
+                    <input id="si_password" type="password" placeholder="Password">
+                </div>
+
+                <button class="btn secondary" onclick="passwordLogin()">
+                    Password Login
+                </button>
+
+                <p class="switch-text">
+                    New here?
+                    <span onclick="slideToSignUp()">Create Account</span>
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<!-- HIDDEN CANVAS (NOT REQUIRED BUT SAFE) -->
+<canvas id="canvas" hidden></canvas>
+
+<!-- ================= SCRIPTS ================= -->
+
+<!-- FACE API (MUST LOAD FIRST) -->
+<script
+    defer
+    src="https://unpkg.com/face-api.js@0.22.2/dist/face-api.min.js">
+</script>
+
+<!-- YOUR MAIN SCRIPT -->
+<script defer src="script.js"></script>
+
+</body>
+</html>

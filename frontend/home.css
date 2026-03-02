@@ -1,0 +1,488 @@
+/* ================= RESET ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+/* ================= BODY ================= */
+body {
+  font-family: "Segoe UI", sans-serif;
+  background: radial-gradient(circle at center, #d9e2ec, #9bb0c9);
+  overflow: hidden;
+}
+
+/* ================= APP LAYOUT ================= */
+.app {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar {
+  width: 240px;
+  background: #f4f6f8;
+  padding: 20px;
+  border-right: 1px solid #d1d5db;
+  display: flex;
+  flex-direction: column;
+}
+
+/* User info */
+.sidebar h3 {
+  margin-bottom: 4px;
+}
+
+.email {
+  font-size: 12px;
+  color: #6b7280;
+  margin-bottom: 8px;
+}
+
+.signout {
+  margin-bottom: 20px;
+  background: none;
+  border: none;
+  color: crimson;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Menu */
+.menu {
+  list-style: none;
+  overflow: hidden;
+  flex: 1;
+}
+
+.menu-item {
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.menu-item:hover {
+  background: #e5e7eb;
+  transform: translateX(4px);
+}
+
+.menu-item.active {
+  background: #111827;
+  color: #ffffff;
+}
+
+/* Section titles */
+.section-title {
+  margin: 18px 0 6px;
+  font-size: 11px;
+  font-weight: bold;
+  color: #6b7280;
+  text-transform: uppercase;
+}
+
+/* Submenu */
+.has-submenu {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.arrow {
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid #4b5563;
+  border-bottom: 2px solid #4b5563;
+  transform: rotate(45deg);
+  transition: transform 0.3s ease;
+  margin-left: 8px;
+}
+
+.has-submenu.open .arrow,
+.category-btn.has-submenu-category.open .arrow {
+  transform: rotate(-135deg);
+}
+
+.submenu {
+  list-style: none;
+  padding-left: 24px;
+  display: none;
+  margin-top: 4px;
+}
+
+.has-submenu.open + .submenu {
+  display: block;
+}
+
+.divider {
+  height: 1px;
+  background: #e5e7eb;
+  margin: 20px 0;
+}
+
+/* ================= MAIN CONTENT ================= */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+/* ================= TOP BAR ================= */
+.topbar {
+  background: linear-gradient(#0b2b4a, #0d3b66);
+  color: white;
+  padding: 14px 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+/* ================= CARDS ================= */
+.card {
+  background: white;
+  border-radius: 18px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+/* ================= ACTIVITY HEADER ================= */
+.activity-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.close-activity {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #6b7280;
+  padding: 5px;
+}
+
+.close-activity:hover {
+  color: #ef4444;
+}
+
+/* ================= CATEGORY BUTTONS ================= */
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.category-btn {
+  padding: 18px;
+  border-radius: 12px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 16px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.category-btn.mental-fitness {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.category-btn.physical-fitness {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  color: white;
+}
+
+.category-btn.ai-analytics {
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  color: white;
+}
+
+.category-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* ================= ACTION GRID ================= */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.action-btn {
+  padding: 14px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(#0b2b4a, #124d7a);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.action-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.ai-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* ================= TIMELINE - ALL ORIGINAL STYLES ================= */
+#timeline {
+  margin-top: 15px;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.date-heading {
+  margin: 20px 0 10px;
+  font-weight: bold;
+  color: #1f2937;
+  border-bottom: 2px solid #e5e7eb;
+  padding-bottom: 8px;
+}
+
+.timeline-card {
+  display: flex;
+  gap: 20px;
+  border: 2px solid #2196f3;
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 12px;
+  background: #f8fafc;
+  transition: all 0.2s ease;
+}
+
+.timeline-card:hover {
+  border-color: #1e40af;
+  box-shadow: 0 4px 12px rgba(33, 150, 243, 0.2);
+}
+
+.timeline-left {
+  min-width: 80px;
+  text-align: center;
+}
+
+.timeline-score {
+  font-size: 26px;
+  font-weight: bold;
+}
+
+.timeline-time {
+  font-size: 12px;
+  color: #6b7280;
+  margin-top: 4px;
+}
+
+.timeline-note {
+  flex: 1;
+  line-height: 1.5;
+}
+
+/* ================= SUMMARY - FIRST ROW 3 CARDS, SECOND ROW 2 CARDS ================= */
+/* ================= SUMMARY - FIRST ROW 3 CARDS (ORIGINAL SIZE), SECOND ROW 2 CARDS (ORIGINAL SIZE) ================= */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+/* POSITIONING ONLY - Cards 1-3 stay in first row (normal 1fr width) */
+.summary-grid .summary-card:nth-child(1) { grid-column: 1; grid-row: 1; }  /* Avg Mood */
+.summary-grid .summary-card:nth-child(2) { grid-column: 2; grid-row: 1; }  /* Best Mood */
+.summary-grid .summary-card:nth-child(3) { grid-column: 3; grid-row: 1; }  /* Meditation */
+
+/* SECOND ROW - Cards 4-5 positioned below, ALL SAME ORIGINAL SIZE */
+.summary-grid .summary-card:nth-child(4) { 
+  grid-column: 1; 
+  grid-row: 2;  /* Worst Mood - normal 1fr width */
+}
+.summary-grid .summary-card:nth-child(5) { 
+  grid-column: 2; 
+  grid-row: 2;  /* Sleep - normal 1fr width */
+}
+
+/* CRITICAL: All summary cards maintain ORIGINAL uniform dimensions */
+.summary-card {
+  border: 3px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, #ffffff, #f8fafc);
+  /* NO height/width changes - uses natural grid 1fr sizing */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;  /* Full grid cell width */
+  height: 100%; /* Full grid cell height */
+}
+
+
+.summary-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  transition: left 0.5s;
+}
+
+.summary-card:hover::before {
+  left: 100%;
+}
+
+.summary-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+
+/* AVERAGE MOOD - BLUE */
+.avg-mood-card {
+  border-color: #3b82f6;
+  background: linear-gradient(145deg, #eff6ff, #dbeafe);
+}
+
+.avg-mood-card .value {
+  color: #1e40af;
+  text-shadow: 0 2px 4px rgba(59, 130, 246, 0.3);
+}
+
+/* BEST MOOD - GREEN */
+.best-mood-card {
+  border-color: #22c55e;
+  background: linear-gradient(145deg, #f0fdf4, #dcfce7);
+}
+
+.best-mood-card .value {
+  color: #15803d;
+  text-shadow: 0 2px 4px rgba(34, 197, 94, 0.3);
+}
+
+/* WORST MOOD - RED (Spans 2 columns in row 2) */
+.worst-mood-card {
+  border-color: #ef4444;
+  background: linear-gradient(145deg, #fef2f2, #fee2e2);
+}
+
+.worst-mood-card .value {
+  color: #dc2626;
+  text-shadow: 0 2px 4px rgba(239, 68, 68, 0.3);
+}
+
+/* SLEEP - PURPLE */
+.avg-sleep-card {
+  border-color: #8b5cf6;
+  background: linear-gradient(145deg, #f3e8ff, #ede9fe);
+}
+
+.avg-sleep-card .value {
+  color: #6d28d9;
+  text-shadow: 0 2px 4px rgba(139, 92, 246, 0.3);
+}
+
+/* MEDITATION - ORANGE */
+.avg-meditation-card {
+  border-color: #f59e0b;
+  background: linear-gradient(145deg, #fff7ed, #fed7aa);
+}
+
+.avg-meditation-card .value {
+  color: #d97706;
+  text-shadow: 0 2px 4px rgba(245, 158, 11, 0.3);
+}
+
+.value {
+  font-size: 32px;
+  font-weight: 800;
+  margin-top: 8px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.summary-card h4 {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #374151;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 900px) {
+  .category-grid, .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  /* Summary grid responsive: stack all on mobile */
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+  .summary-grid .summary-card:nth-child(4) {
+    grid-column: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .sidebar {
+    display: none;
+  }
+  .category-grid, .grid, .summary-grid {
+    grid-template-columns: 1fr;
+  }
+  .activity-header {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+/* Voice wave animations */
+.voice-wave {
+  display: flex;
+  gap: 6px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.voice-wave span {
+  width: 6px;
+  height: 100%;
+  background: linear-gradient(180deg, #1b8cff, #0b3c66);
+  border-radius: 4px;
+  animation: wave 1.2s infinite ease-in-out;
+}
+
+.voice-wave span:nth-child(1) { animation-delay: 0s; }
+.voice-wave span:nth-child(2) { animation-delay: 0.1s; }
+.voice-wave span:nth-child(3) { animation-delay: 0.2s; }
+.voice-wave span:nth-child(4) { animation-delay: 0.3s; }
+.voice-wave span:nth-child(5) { animation-delay: 0.4s; }
+.voice-wave span:nth-child(6) { animation-delay: 0.5s; }
+
+@keyframes wave {
+  0%, 100% { height: 30%; }
+  50% { height: 100%; }
+}

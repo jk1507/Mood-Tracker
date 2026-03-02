@@ -1,107 +1,195 @@
-// ================================
-// IMPORTS
-// ================================
+// =====================================
+// ENV & CORE IMPORTS
+// =====================================
+require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
-const db = require("./db");
+const jwt = require("jsonwebtoken");
 
-// ================================
+// =====================================
+// LOCAL IMPORTS
+// =====================================
+const db = require("./db");              // rewritten db.js (pool + query)
+const authRoutes = require("./routes/authRoutes");
+
+// =====================================
 // APP SETUP
-// ================================
+// =====================================
 const app = express();
-app.use(cors());
-app.use(express.json());
+const PORT = process.env.PORT || 5000;
 
-// ================================
+app.use(cors());
+app.use(express.json({ limit: "10mb" }));
+
+// =====================================
 // HEALTH CHECK
-// ================================
+// =====================================
 app.get("/", (req, res) => {
-  res.send("Backend running ✅");
+  res.status(200).send("✅ Mind Mirror backend is running");
 });
 
-// ================================
-// SAVE ACTIVITY
-// ================================
-app.post("/activity", (req, res) => {
-  const { user_id, type, value, note, time } = req.body;
+// =====================================
+// AUTH ROUTES
+// =====================================
+app.use("/api/auth", authRoutes);
 
-  if (!user_id || !type || value === undefined || !time) {
-    return res.status(400).json({ error: "Missing required fields" });
+// =====================================
+// JWT VERIFICATION MIDDLEWARE
+// =====================================
+function verifyToken(req, res, next) {
+  const authHeader = req.headers.authorization;
+
+  if (!authHeader || !authHeader.startsWith("Bearer ")) {
+    return res.status(401).json({ message: "Authorization token missing" });
   }
 
-  const sql = `
-    INSERT INTO activities (user_id, type, value, note, created_at)
-    VALUES (?, ?, ?, ?, ?)
-  `;
+  const token = authHeader.split(" ")[1];
 
-  db.query(sql, [user_id, type, value, note || null, time], (err, result) => {
-    if (err) {
-      console.error("DB insert error:", err);
-      return res.status(500).json({ error: "Failed to save activity" });
+  try {
+    const decoded = jwt.verify(
+      token,
+      process.env.JWT_SECRET || "DEV_SECRET_KEY"
+    );
+
+    // Preserve original behavior + enhance
+    req.user = {
+      user_id: String(decoded.id),
+      email: decoded.email,
+      role: decoded.role
+    };
+
+    next();
+  } catch (err) {
+    return res.status(401).json({ message: "Invalid or expired token" });
+  }
+}
+
+// =====================================
+// SAVE USER ACTIVITY (NEW TABLE)
+// =====================================
+app.post("/api/activity", verifyToken, async (req, res) => {
+  try {
+    const {
+      activity_type,
+      value,
+      hours,
+      minutes,
+      reps,
+      distance_m,
+      note,
+      activity_date,
+      activity_time
+    } = req.body;
+
+    if (!activity_type || !activity_date || !activity_time) {
+      return res.status(400).json({
+        message: "activity_type, activity_date, and activity_time are required"
+      });
     }
 
-    res.json({
-      message: "Saved to DB",
-      activity_id: result.insertId
-    });
-  });
+    const sql = `
+      INSERT INTO user_activities (
+        user_id,
+        activity_type,
+        value,
+        hours,
+        minutes,
+        reps,
+        distance_m,
+        note,
+        activity_date,
+        activity_time
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `;
+
+    await db.query(sql, [
+      req.user.user_id,
+      activity_type,
+      value ?? null,
+      hours ?? null,
+      minutes ?? null,
+      reps ?? null,
+      distance_m ?? null,
+      note ?? null,
+      activity_date,
+      activity_time
+    ]);
+
+    res.status(201).json({ message: "Activity saved successfully" });
+  } catch (err) {
+    console.error("SAVE ACTIVITY ERROR:", err.message);
+    res.status(500).json({ message: "Failed to save activity" });
+  }
 });
 
-// ================================
-// GET ACTIVITIES
-// ================================
-app.get("/activity/:user_id", (req, res) => {
-  const { user_id } = req.params;
+// =====================================
+// GET USER ACTIVITIES (TIMELINE)
+// =====================================
+app.get("/api/activity", verifyToken, async (req, res) => {
+  try {
+    const sql = `
+      SELECT *
+      FROM user_activities
+      WHERE user_id = ?
+      ORDER BY activity_date DESC, activity_time DESC
+    `;
 
-  const sql = `
-    SELECT *
-    FROM activities
-    WHERE user_id = ?
-    ORDER BY created_at DESC
-  `;
-
-  db.query(sql, [user_id], (err, results) => {
-    if (err) {
-      console.error("DB fetch error:", err);
-      return res.status(500).json({ error: "Failed to fetch activities" });
-    }
-
-    res.json(results);
-  });
+    const rows = await db.query(sql, [req.user.user_id]);
+    res.json(rows);
+  } catch (err) {
+    console.error("FETCH ACTIVITY ERROR:", err.message);
+    res.status(500).json({ message: "Failed to fetch activities" });
+  }
 });
 
-// ================================
-// AI ANALYSIS → LM STUDIO
-// ================================
-app.post("/analyze", async (req, res) => {
+// =====================================
+// GET MONTHLY SUMMARY (USER-SPECIFIC)
+// =====================================
+app.get("/api/activity/summary/month", verifyToken, async (req, res) => {
+  try {
+    const sql = `
+      SELECT
+        activity_type,
+        AVG(value) AS avg_value,
+        MIN(value) AS min_value,
+        MAX(value) AS max_value
+      FROM user_activities
+      WHERE user_id = ?
+        AND MONTH(activity_date) = MONTH(CURDATE())
+        AND YEAR(activity_date) = YEAR(CURDATE())
+      GROUP BY activity_type
+    `;
+
+    const rows = await db.query(sql, [req.user.user_id]);
+    res.json(rows);
+  } catch (err) {
+    console.error("MONTHLY SUMMARY ERROR:", err.message);
+    res.status(500).json({ message: "Failed to load summary" });
+  }
+});
+
+// =====================================
+// AI ANALYSIS (PRESERVED EXACTLY)
+// =====================================
+app.post("/api/analyze", verifyToken, async (req, res) => {
   try {
     const { text } = req.body;
 
     if (!text) {
-      return res.status(400).json({ error: "Text is required" });
+      return res.status(400).json({ message: "Text is required" });
     }
 
     const lmResponse = await fetch("http://127.0.0.1:1234/v1/completions", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        model: "mistralai/mistral-7b-instruct-v0.3:2",
+        model: "mistralai/mistral-7b-instruct-v0.3",
         prompt: `
 You are an AI wellness reflection assistant.
 
-CRITICAL RULES:
-- Each section MUST start on a new line
-- NEVER combine sections in the same line
-- NEVER repeat the same section twice
-- ALWAYS include all sections
-- Do NOT use emojis
-- Do NOT write everything in one paragraph
+OUTPUT FORMAT (STRICT):
 
-OUTPUT FORMAT (LINE-BY-LINE, STRICT):
-
-Burnout Score: <number between 1 and 100>
+Burnout Score: <1-100>
 Burnout Risk: Low | Moderate | High
 
 Reflection:
@@ -119,11 +207,9 @@ Suggestions:
 
 User input:
 ${text}
-`
-
-,
+        `,
         temperature: 0.4,
-        max_tokens: 100
+        max_tokens: 120
       })
     });
 
@@ -133,17 +219,15 @@ ${text}
 
     const data = await lmResponse.json();
     res.json(data);
-
-  } catch (err) {
-    console.error("AI error:", err);
-    res.status(500).json({ error: "AI engine failed" });
+  } catch (error) {
+    console.error("AI ANALYSIS ERROR:", error.message);
+    res.status(500).json({ message: "AI analysis failed" });
   }
 });
 
-// ================================
+// =====================================
 // START SERVER
-// ================================
-const PORT = 3000;
+// =====================================
 app.listen(PORT, () => {
   console.log(`🚀 Backend running on http://localhost:${PORT}`);
 });

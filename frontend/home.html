@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mind Mirror | Home</title>
+  <link rel="stylesheet" href="home.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar">
+      <h3>Signed in</h3>
+      <p class="email">**********@gmail.com</p>
+      
+      
+      <ul class="menu">
+        <!-- MAIN -->
+        <li class="menu-item active" data-action="home">🏠 Home</li>
+        
+        <!-- MENTAL FITNESS WITH DROPDOWN -->
+        <li class="section-title">Mental Fitness</li>
+        <li class="menu-item has-submenu">🧠 Mental Fitness <span class="arrow"></span></li>
+        <ul class="submenu">
+          <li class="menu-item" data-action="add-mood">❤ Mood</li>
+          <li class="menu-item" data-action="add-sleep">😴 Sleep</li>
+          <li class="menu-item" data-action="meditate">🧘 Meditation</li>
+        </ul>
+        
+        <!-- PHYSICAL FITNESS WITH DROPDOWN -->
+        <li class="section-title">Physical Fitness</li>
+        <li class="menu-item has-submenu">💪 Physical Fitness <span class="arrow"></span></li>
+        <ul class="submenu">
+          <li class="menu-item" data-action="add-weight">⚖ Weight</li>
+          <li class="menu-item has-submenu">💪 Exercises <span class="arrow"></span></li>
+          <ul class="submenu">
+            <li class="menu-item" data-action="pushups">💪 Push-ups</li>
+            <li class="menu-item" data-action="situps">🏋 Sit-ups</li>
+            <li class="menu-item" data-action="legraises">🦵 Leg raises</li>
+            <li class="menu-item" data-action="add-run">🏃 Run</li>
+          </ul>
+        </ul>
+        
+        <!-- MENTOR -->
+        <li class="section-title">Mentor</li>
+        <li class="menu-item" data-action="ai-analytics">
+          🌿 Wellness Mentor
+        </li>
+
+        <!-- INSIGHTS -->
+        <li class="section-title">Insights</li>
+        <li class="menu-item" data-action="analytics">
+          📈 Insights
+        </li>
+
+        <!-- ACTIVITY RECORDS SECTION - FIXED -->
+        <li class="section-title">Activity</li>
+        <li class="menu-item has-submenu activity-menu">📜 Activity Records <span class="arrow"></span></li>
+        <ul class="submenu">
+          <li class="menu-item" data-action="show-timeline">▸ View Timeline</li>
+          <li class="menu-item" data-action="download-log">▸ Download Report</li>
+        </ul>
+        
+        <li class="divider"></li>
+      </ul>
+    </aside>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="main">
+      <!-- TOP BAR -->
+      <header class="topbar">
+        <h1>Mind Mirror</h1>
+      </header>
+
+      <!-- MAIN CATEGORIES WITH DROPDOWNS -->
+      <section class="card">
+        <h2>Quick Access</h2>
+        <div class="category-grid">
+          <button class="category-btn mental-fitness has-submenu-category" data-action="mental-fitness">
+            🧠 Mental Fitness <span class="arrow"></span>
+          </button>
+          <button class="category-btn physical-fitness has-submenu-category" data-action="physical-fitness">
+            💪 Physical Fitness <span class="arrow"></span>
+          </button>
+          <button class="category-btn ai-analytics" data-action="ai-analytics">
+            🌿 Wellness Mentor
+          </button>
+        </div>
+      </section>
+
+      <!-- MENTAL FITNESS OPTIONS -->
+      <section class="card mental-fitness-section" style="display: none;">
+        <h3>Mental Fitness</h3>
+        <div class="grid">
+          <button class="action-btn" data-action="add-mood">Add mood</button>
+          <button class="action-btn" data-action="add-sleep">Add sleep</button>
+          <button class="action-btn" data-action="meditate">Meditate</button>
+        </div>
+      </section>
+
+      <!-- PHYSICAL FITNESS OPTIONS -->
+      <section class="card physical-fitness-section" style="display: none;">
+        <h3>Physical Fitness</h3>
+        <div class="grid">
+          <button class="action-btn" data-action="add-weight">Add weight</button>
+          <button class="action-btn" data-action="pushups">Push-ups</button>
+          <button class="action-btn" data-action="situps">Sit-ups</button>
+          <button class="action-btn" data-action="legraises">Leg raises</button>
+          <button class="action-btn" data-action="add-run">Add run</button>
+        </div>
+      </section>
+
+      <!-- AI ANALYTICS -->
+      <section class="card ai-analytics-section" style="display: none;">
+        <h3>AI Analytics</h3>
+        <div class="grid">
+          <button class="action-btn ai-btn" data-action="ai-analytics">AI Insights</button>
+          <button class="action-btn" data-action="analytics">Stats</button>
+        </div>
+      </section>
+
+      <!-- ACTIVITY RECORDS FEED - HIDDEN BY DEFAULT -->
+      <section class="card activity-section" id="activitySection" style="display: none;">
+        <div class="activity-header">
+          <h2>Activity Timeline</h2>
+          <button class="close-activity" data-action="hide-activity">✕</button>
+        </div>
+        <div id="timeline"></div>
+      </section>
+
+      <!-- MONTHLY SUMMARY - REORDERED LAYOUT: FIRST ROW 3 CARDS, SECOND ROW 2 CARDS -->
+      <section class="card" style="padding-top: 20px; padding-bottom: 20px;">
+        <h2 style="margin-bottom: 35px; padding-bottom: 10px;">This month's summary</h2>
+        <div class="summary-grid" style="margin-top: 25px; gap: 20px;">
+          <!-- FIRST ROW: 3 CARDS (Mood cards + Meditation) -->
+          <div class="summary-card avg-mood-card">
+            <h4>🧠 Average Mood</h4>
+            <p class="value" id="avgMood">–</p>
+          </div>
+          <div class="summary-card best-mood-card">
+            <h4>🧠 Best Mood</h4>
+            <p class="value" id="bestMood">–</p>
+          </div>
+          <div class="summary-card avg-meditation-card">
+            <h4>🧘 Avg Daily Meditation</h4>
+            <p class="value" id="avgMeditation">–</p>
+          </div>
+          <!-- SECOND ROW: 2 CARDS (Mood extremes + Sleep) -->
+          <div class="summary-card worst-mood-card">
+            <h4>🧠 Worst Mood</h4>
+            <p class="value" id="worstMood">–</p>
+          </div>
+          <div class="summary-card avg-sleep-card">
+            <h4>😴 Average Sleep</h4>
+            <p class="value" id="avgSleep">–</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+  <script src="home.js"></script>
+</body>
+</html>
